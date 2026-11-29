@@ -848,6 +848,7 @@ h1,h2,h3{font-weight:600}
             <select id="kf4" name="leistung"><option value="">Bitte wählen</option><option>Logo-Stickerei (Corporate Wear)</option><option>Teamwear / Vereinskleidung</option><option>Polo-Shirts</option><option>Business-Hemden</option><option>Caps / Bucket Hats</option><option>Taschen / Tote Bags</option><option>Babytextilien</option><option>Andere / weiß ich noch nicht</option></select>
           </div>
           <div class="field"><label for="kf6">Wunschtermin</label><input id="kf6" name="wunschtermin" type="text" placeholder="z. B. bis 15.12." maxlength="60"></div>
+          <div class="field full"><label for="kf7">Wie haben Sie uns gefunden? (freiwillig)</label><select id="kf7" name="quelle"><option value="">Bitte wählen</option><option>Google-Suche</option><option>Google Maps</option><option>KI-Assistent (ChatGPT, Gemini …)</option><option>Empfehlung</option><option>Instagram / Facebook / LinkedIn</option><option>Katalog</option><option>Brief / Messe</option><option>Bestandskunde</option><option>Sonstiges</option></select></div>
           <div class="field full"><label for="kf5">Nachricht</label><textarea id="kf5" name="nachricht" placeholder="Worum geht es? Motiv, Anlass, Größen …" maxlength="3000"></textarea></div>
           <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Website</label><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
           <div class="full" style="font-size:.86rem;line-height:1.5;color:rgba(236,230,218,.85)"><label style="display:flex;gap:.6rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.86rem"><input type="checkbox" name="consent" value="yes" required style="margin-top:.2rem;width:auto;flex:none"><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.</span></label></div>
@@ -924,6 +925,7 @@ var ref='';try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.o
 var d={lang:'de',page:'Formular: '+location.pathname+(ref?' | Vorherige Seite: '+ref:'')};
 [].slice.call(f.elements).forEach(function(c){if(c.name&&c.type!=='submit'){if(c.type==='checkbox'){d[c.name]=c.checked?'yes':'';}else{d[c.name]=c.value;}}});
 if(d.wunschtermin){d.nachricht='Wunschtermin: '+d.wunschtermin+(d.nachricht?'\n\n'+d.nachricht:'');}
+if(d.quelle){d.nachricht='Gefunden über: '+d.quelle+(d.nachricht?'\n\n'+d.nachricht:'');}
 b.disabled=true;b.textContent='Wird gesendet …';
 fetch('https://hook.eu1.make.com/yv08v7dtccgn2uozoolko17p5ej1dsei',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
 .then(function(r){if(!r.ok)throw new Error(r.status);location.href='danke.html';})
