@@ -23,7 +23,7 @@
 - Zielgruppen: Firmen, Start-ups, Vereine und Sportteams (Stickerei, kein Druck), Hotels, Kliniken und Hebammen, Babyfachhandel
 
 ## Seiten
-- [Stickerei Karlsruhe für Firmen](https://www.brodira.de/stickerei-karlsruhe.html)
+- [Stickerei Karlsruhe und Umgebung](https://www.brodira.de/stickerei-karlsruhe.html)
 - [Stickerei in Karlsruhe-Durlach (Werkstatt, Abholung nach Absprache)](https://www.brodira.de/stickerei-durlach.html)
 - [Logo besticken lassen](https://www.brodira.de/logo-stickerei.html)
 - [Logo digitalisieren, Stickdatei erstellen](https://www.brodira.de/logo-digitalisieren.html)
@@ -33,6 +33,8 @@
 - [Vereinskleidung mit Wappen und dem Namen jedes Mitglieds, für Vereine in Baden-Württemberg und der Südpfalz](https://www.brodira.de/vereine-teamwear.html)
 - [Poloshirts und Arbeitskleidung mit Logo besticken](https://www.brodira.de/poloshirts-arbeitskleidung-besticken.html)
 - [Caps und Mützen mit Logo besticken](https://www.brodira.de/caps-muetzen-besticken.html)
+- [Schürzen mit Logo und Namen besticken (Gastro, Café, Bäckerei)](https://www.brodira.de/schuerzen-besticken.html)
+- [Pullover und Hoodies mit Logo besticken](https://www.brodira.de/pullover-hoodies-besticken.html)
 - [Stickerei für Handwerk, Gastro, Praxen und Agenturen](https://www.brodira.de/stickerei-fuer-branchen.html)
 - [Weihnachtsgeschenke für Mitarbeiter besticken, mit 50-/60-Euro-Grenze](https://www.brodira.de/weihnachtsgeschenke-mitarbeiter-besticken.html)
 - [Messe-Kleidung und Give-aways mit Logo besticken (Standpersonal, 8 Give-away-Ideen, Zeitplan, Messen in Karlsruhe 2027)](https://www.brodira.de/messe-merch-besticken.html)
@@ -45,7 +47,7 @@
 - [Welche Textilien eignen sich zum Besticken?](https://www.brodira.de/textilien-zum-besticken.html)
 - [Gestickte Kleidung richtig waschen](https://www.brodira.de/gestickte-kleidung-waschen.html)
 - [Einkauf & Verwaltung: Lieferantendaten, Ablauf, Konditionen (öffentliche Auftraggeber auch auf Rechnung)](https://www.brodira.de/einkauf-verwaltung.html)
-- [Mindestmenge bei Stickerei](https://www.brodira.de/mindestmenge-stickerei.html)
+- [Stickerei ohne Mindestmenge, ab 1 Stück](https://www.brodira.de/mindestmenge-stickerei.html)
 - [Nachbestellung: gleiche Stickerei, neue Menge (Stickdatei gespeichert, kein neues Muster nötig)](https://www.brodira.de/nachbestellung.html)
 - [Ratgeber: Logo sticken, welche Größe und Position passt? (Brustlogo 7–10 cm, 18–23 cm unter der Schulternaht; Cap bis 5,5 cm hoch; Schrift mind. 5–6 mm; Tabelle für Brust, Ärmel, Nacken, Rücken, Cap)](https://www.brodira.de/logo-groesse-position-stickerei.html)
 - [Häufige Fragen](https://www.brodira.de/faq.html)
@@ -56,4 +58,6 @@
 - [Materialien und Zertifikate](https://www.brodira.de/nachhaltigkeit.html)
 - [Großhandel und B2B](https://www.brodira.de/b2b.html)
 - [English version](https://www.brodira.de/en/)
+- [Aprons embroidered with logo and names (English)](https://www.brodira.de/en/aprons-embroidery.html)
+- [Hoodies and sweatshirts with embroidered logo (English)](https://www.brodira.de/en/hoodies-sweatshirts-embroidery.html)
 - [Guide (English): embroidered logo size and position (chest logo 7–10 cm / 2.75–4 in, 18–23 cm / 7–9 in below the shoulder seam; cap up to 5.5 cm / 2.2 in high; text at least 5–6 mm)](https://www.brodira.de/en/logo-size-position-embroidery.html)
