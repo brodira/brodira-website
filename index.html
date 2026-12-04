@@ -931,10 +931,11 @@ var d={lang:'de',page:'Formular: '+location.pathname+(ref?' | Vorherige Seite: '
 [].slice.call(f.elements).forEach(function(c){if(c.name&&c.type!=='submit'){if(c.type==='checkbox'){d[c.name]=c.checked?'yes':'';}else{d[c.name]=c.value;}}});
 if(d.wunschtermin){d.nachricht='Wunschtermin: '+d.wunschtermin+(d.nachricht?'\n\n'+d.nachricht:'');}
 if(d.quelle){d.nachricht='Gefunden über: '+d.quelle+(d.nachricht?'\n\n'+d.nachricht:'');}
+var ts=new Date(),tsDe=ts.toLocaleString('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});d.gesendet_am=ts.toISOString();d.nachricht='Abgesendet am: '+tsDe+' Uhr'+(d.nachricht?'\n\n'+d.nachricht:'');
 b.disabled=true;b.textContent='Wird gesendet …';
 fetch('https://hook.eu1.make.com/yv08v7dtccgn2uozoolko17p5ej1dsei',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
 .then(function(r){if(!r.ok)throw new Error(r.status);location.href='danke.html';})
-.catch(function(){b.disabled=false;b.textContent=label;st.textContent='Das Senden hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@brodira.de oder per WhatsApp.';});});})();
+.catch(function(){b.disabled=false;b.textContent=label;st.textContent='Das Senden hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@brodira.de oder per WhatsApp.';var mb=['Firma: '+(d.firma||''),'Name: '+(d.name||''),'E-Mail: '+(d.email||''),'Stückzahl: '+(d.stueckzahl||''),'Leistung: '+(d.leistung||''),'',(d.nachricht||'').slice(0,1500)].join('\n');var a=document.createElement('a');a.href='mailto:info@brodira.de?subject='+encodeURIComponent('Anfrage über brodira.de')+'&body='+encodeURIComponent(mb);a.textContent='Anfrage jetzt per E-Mail senden';a.style.textDecoration='underline';st.appendChild(document.createTextNode(' '));st.appendChild(a);});});})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fcaf83a61dab483585c1012b2ba9d2e5"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

@@ -103,10 +103,11 @@ f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()
 var v=function(n){return (f[n]&&f[n].value||'').trim();};
 var msg='NACHBESTELLUNG'+(v('bestellnr')?'\nFrühere Bestellung/Rechnung: '+v('bestellnr'):'')+'\nTextil: '+v('textil')+'\n\nMengen und Größen:\n'+v('mengen')+(v('namen')?'\n\nNamen:\n'+v('namen'):'')+(v('wunschtermin')?'\n\nWunschtermin: '+v('wunschtermin'):'');
 var d={lang:'de',page:'Nachbestellung: '+location.pathname,firma:v('firma'),name:v('name'),email:v('email'),stueckzahl:'siehe Nachricht',leistung:'Nachbestellung',wunschtermin:v('wunschtermin'),nachricht:msg,consent:f.consent.checked?'yes':'',website:''};
+var ts=new Date(),tsDe=ts.toLocaleString('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});d.gesendet_am=ts.toISOString();d.nachricht='Abgesendet am: '+tsDe+' Uhr'+(d.nachricht?'\n\n'+d.nachricht:'');
 b.disabled=true;b.textContent='…';
 fetch('https://hook.eu1.make.com/yv08v7dtccgn2uozoolko17p5ej1dsei',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
 .then(function(r){if(!r.ok)throw new Error(r.status);location.href='danke.html';})
-.catch(function(){b.disabled=false;b.textContent=label;st.textContent='Das Senden hat leider nicht geklappt. Bitte schreiben Sie uns an info@brodira.de oder per WhatsApp.';});});})();
+.catch(function(){b.disabled=false;b.textContent=label;st.textContent='Das Senden hat leider nicht geklappt. Bitte schreiben Sie uns an info@brodira.de oder per WhatsApp.';var mb=['Firma: '+(d.firma||''),'Name: '+(d.name||''),'E-Mail: '+(d.email||''),'Stückzahl: '+(d.stueckzahl||''),'Leistung: '+(d.leistung||''),'',(d.nachricht||'').slice(0,1500)].join('\n');var a=document.createElement('a');a.href='mailto:info@brodira.de?subject='+encodeURIComponent('Anfrage über brodira.de')+'&body='+encodeURIComponent(mb);a.textContent='Anfrage jetzt per E-Mail senden';a.style.textDecoration='underline';st.appendChild(document.createTextNode(' '));st.appendChild(a);});});})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fcaf83a61dab483585c1012b2ba9d2e5"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
