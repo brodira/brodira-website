@@ -546,7 +546,7 @@ h1,h2,h3{font-weight:600}
 .field label{font-family:inherit;font-weight:500;font-size:.92rem;letter-spacing:0;text-transform:none;color:var(--paper-2);margin-bottom:.45rem}
 @media(min-width:621px) and (max-width:980px){.cards>.card:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
-<script src="https://analytics.ahrefs.com/analytics.js" data-key="zTOD3hdr9jRIUiJ6pWYbkA" async></script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="zTOD3hdr9jRIUiJ6pWYbkA" async></script><script data-track="kontakt">document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.AhrefsAnalytics)return;var h=a.getAttribute('href'),n=/^https:\/\/wa\.me\//.test(h)?'whatsapp_click':h.indexOf('tel:')===0?'phone_click':h.indexOf('mailto:')===0?'email_click':'';if(!n)return;var s=a.closest('header,nav')?'kopf':a.closest('footer')?'fuss':a.closest('form,#kontakt,.kontakt')?'kontakt':'inhalt';try{AhrefsAnalytics.sendEvent(n,{props:{bereich:s}});}catch(x){}},true);</script>
 </head>
 <body>
 
@@ -939,8 +939,8 @@ if(d.quelle){d.nachricht='Gefunden über: '+d.quelle+(d.nachricht?'\n\n'+d.nachr
 var ts=new Date(),tsDe=ts.toLocaleString('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});d.gesendet_am=ts.toISOString();d.nachricht='Abgesendet am: '+tsDe+' Uhr'+(d.nachricht?'\n\n'+d.nachricht:'');
 b.disabled=true;b.textContent='Wird gesendet …';
 fetch('https://hook.eu1.make.com/yv08v7dtccgn2uozoolko17p5ej1dsei',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
-.then(function(r){if(!r.ok)throw new Error(r.status);location.href='danke.html';})
-.catch(function(){b.disabled=false;b.textContent=label;st.textContent='Das Senden hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@brodira.de oder per WhatsApp.';var mb=['Firma: '+(d.firma||''),'Name: '+(d.name||''),'E-Mail: '+(d.email||''),'Stückzahl: '+(d.stueckzahl||''),'Leistung: '+(d.leistung||''),'',(d.nachricht||'').slice(0,1500)].join('\n');var a=document.createElement('a');a.href='mailto:info@brodira.de?subject='+encodeURIComponent('Anfrage über brodira.de')+'&body='+encodeURIComponent(mb);a.textContent='Anfrage jetzt per E-Mail senden';a.style.textDecoration='underline';st.appendChild(document.createTextNode(' '));st.appendChild(a);});});})();
+.then(function(r){if(!r.ok)throw new Error(r.status);var done=false,go=function(){if(!done){done=true;location.href='danke.html';}};try{if(window.AhrefsAnalytics){AhrefsAnalytics.sendEvent('inquiry_submit',{props:{quelle:d.quelle||'keine Angabe',leistung:d.leistung||'keine Angabe',sprache:d.lang},callback:go});setTimeout(go,1200);return;}}catch(x){}go();})
+.catch(function(){try{window.AhrefsAnalytics&&AhrefsAnalytics.sendEvent('form_error',{props:{sprache:d.lang}});}catch(x){}b.disabled=false;b.textContent=label;st.textContent='Das Senden hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@brodira.de oder per WhatsApp.';var mb=['Firma: '+(d.firma||''),'Name: '+(d.name||''),'E-Mail: '+(d.email||''),'Stückzahl: '+(d.stueckzahl||''),'Leistung: '+(d.leistung||''),'',(d.nachricht||'').slice(0,1500)].join('\n');var a=document.createElement('a');a.href='mailto:info@brodira.de?subject='+encodeURIComponent('Anfrage über brodira.de')+'&body='+encodeURIComponent(mb);a.textContent='Anfrage jetzt per E-Mail senden';a.style.textDecoration='underline';st.appendChild(document.createTextNode(' '));st.appendChild(a);});});})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fcaf83a61dab483585c1012b2ba9d2e5"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
