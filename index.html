@@ -22,7 +22,10 @@
 <meta property="og:title" content="Stickerei Karlsruhe: Logo besticken für Firmen | BRODIRA">
 <meta property="og:description" content="Stickerei aus Karlsruhe für Firmen: Logo und Namen auf Bio-Baumwolle besticken, ab 1 Stück, mit Muster. Jetzt Angebot anfordern.">
 <meta property="og:url" content="https://www.brodira.de/">
-<meta property="og:image" content="https://www.brodira.de/assets/icon-1024.png">
+<meta property="og:image" content="https://www.brodira.de/assets/vorschau-de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BRODIRA Stickerei: Gestickt in Karlsruhe. Nur Stickerei, ab 1 Stück, erst das Muster.">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/png" href="assets/icon-1024.png">
@@ -424,7 +427,7 @@
   .field label{display:block;font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);margin-bottom:.5rem}
   .field input,.field select,.field textarea{
     width:100%;background:rgba(236,230,218,.06);border:1px solid var(--hair-dk);border-radius:10px;
-    padding:.85em 1em;color:var(--paper-2);font-family:inherit;font-size:.96rem;
+    padding:.85em 1em;color:var(--paper-2);font-family:inherit;font-size:1rem;
   }
   .field textarea{min-height:120px;resize:vertical}
   .field input::placeholder,.field textarea::placeholder{color:rgba(236,230,218,.62)}
@@ -545,6 +548,14 @@
 h1,h2,h3{font-weight:600}
 .field label{font-family:inherit;font-weight:500;font-size:.92rem;letter-spacing:0;text-transform:none;color:var(--paper-2);margin-bottom:.45rem}
 @media(min-width:621px) and (max-width:980px){.cards>.card:last-child:nth-child(odd){grid-column:1/-1}}
+/* design check fixes, 12.12.2026 */
+@media(max-width:620px){h1,h2{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:15 6 6;overflow-wrap:break-word}.hero h1{hyphens:manual;-webkit-hyphens:manual}
+.fert-grid>*{min-width:0}.fert-feats{grid-template-columns:repeat(2,minmax(0,1fr))}.products{grid-template-columns:1fr 1fr;gap:12px}.prod .body{padding:14px 14px 16px}.prod h3{font-size:1.02rem}.prod .sku{display:block;line-height:1.5;letter-spacing:.02em;overflow-wrap:anywhere}}
+.form .btn{font-family:inherit}.form label a{text-decoration:underline;text-underline-offset:2px}
+.req-note{font-size:.92rem;color:rgba(236,230,218,.82)}
+.k-note.err{font-size:1rem;line-height:1.5;color:#7A2415;background:var(--paper-2);border-left:4px solid var(--rust);border-radius:8px;padding:14px 16px}
+.mbar{display:none}
+@media(max-width:760px){.mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid rgba(24,39,26,.18);box-shadow:0 -6px 18px rgba(24,39,26,.08);transition:transform .2s,visibility .2s}.mbar.off{transform:translateY(110%);visibility:hidden}.mbar a{flex:1;text-align:center;padding:12px 8px;border-radius:999px;font-weight:600;font-size:15px}.mbar a:first-child{background:var(--green);color:var(--paper-2)}.mbar a:last-child{border:1px solid rgba(24,39,26,.3);color:var(--green)}body{padding-bottom:78px}}
 </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="zTOD3hdr9jRIUiJ6pWYbkA" async></script><script data-track="kontakt">document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.AhrefsAnalytics)return;var h=a.getAttribute('href'),n=/^https:\/\/wa\.me\//.test(h)?'whatsapp_click':h.indexOf('tel:')===0?'phone_click':h.indexOf('mailto:')===0?'email_click':'';if(!n)return;var s=a.closest('header,nav')?'kopf':a.closest('footer')?'fuss':a.closest('form,#kontakt,.kontakt')?'kontakt':'inhalt';try{AhrefsAnalytics.sendEvent(n,{props:{bereich:s}});}catch(x){}},true);</script>
 </head>
@@ -718,10 +729,10 @@ h1,h2,h3{font-weight:600}
         <p class="lede">Von Corporate Wear bis Merchandise: Wir besticken Blanks von Stanley/Stella, Russell und SOL'S, passend zu Ihrem Einsatz.</p>
       </div>
       <div class="products">
-        <article class="prod reveal"><div class="ph"><img width="900" height="900" src="assets/hemd.webp" alt="Business-Hemd" decoding="async" loading="lazy" srcset="assets/hemd-480.webp 480w, assets/hemd-800.webp 800w, assets/hemd.webp 900w" sizes="(max-width:620px) calc(100vw - 56px), (max-width:980px) calc((100vw - 76px) / 2), 275px"></div><div class="body"><h3>Business-Hemd</h3><p>Langarm-Popeline für Uniform &amp; Corporate Wear – bestickt mit Ihrem Logo.</p><span class="sku">Russell · Tailored Poplin</span></div></article>
-        <article class="prod reveal"><div class="ph"><img width="900" height="900" src="assets/polo.webp" alt="Polo-Shirt" decoding="async" loading="lazy" srcset="assets/polo-480.webp 480w, assets/polo-800.webp 800w, assets/polo.webp 900w" sizes="(max-width:620px) calc(100vw - 56px), (max-width:980px) calc((100vw - 76px) / 2), 275px"></div><div class="body"><h3>Polo-Shirt</h3><p>Bio-Baumwoll-Polo für Teams, Events &amp; Gastronomie – Logo links auf der Brust. <a href="poloshirts-arbeitskleidung-besticken.html">Poloshirt mit Logo besticken lassen</a></p><span class="sku">Stanley/Stella · STPM224</span></div></article>
-        <article class="prod reveal"><div class="ph"><img width="900" height="900" src="assets/bag.webp" alt="Tote Bag" decoding="async" loading="lazy" srcset="assets/bag-480.webp 480w, assets/bag-800.webp 800w, assets/bag.webp 900w" sizes="(max-width:620px) calc(100vw - 56px), (max-width:980px) calc((100vw - 76px) / 2), 275px"></div><div class="body"><h3>Tote Bag</h3><p>Baumwolltasche für Promotion, Goodie-Bags &amp; Merchandise.</p><span class="sku">Stanley/Stella · STAU773</span></div></article>
-        <article class="prod reveal"><div class="ph"><img width="900" height="900" src="assets/hat.webp" alt="Bucket Hat" decoding="async" loading="lazy" srcset="assets/hat-480.webp 480w, assets/hat-800.webp 800w, assets/hat.webp 900w" sizes="(max-width:620px) calc(100vw - 56px), (max-width:980px) calc((100vw - 76px) / 2), 275px"></div><div class="body"><h3>Bucket Hat</h3><p>Sommerlicher Hut für Events, Festivals &amp; Sommer-Aktionen – bestickt mit Logo.</p><span class="sku">Stanley/Stella · STAU893</span></div></article>
+        <article class="prod reveal"><div class="ph"><img width="900" height="900" src="assets/hemd.webp" alt="Business-Hemd" decoding="async" loading="lazy" srcset="assets/hemd-480.webp 480w, assets/hemd-800.webp 800w, assets/hemd.webp 900w" sizes="(max-width:620px) calc((100vw - 68px) / 2), (max-width:980px) calc((100vw - 76px) / 2), 275px"></div><div class="body"><h3>Business-Hemd</h3><p>Langarm-Popeline für Uniform &amp; Corporate Wear – bestickt mit Ihrem Logo.</p><span class="sku">Russell · Tailored Poplin</span></div></article>
+        <article class="prod reveal"><div class="ph"><img width="900" height="900" src="assets/polo.webp" alt="Polo-Shirt" decoding="async" loading="lazy" srcset="assets/polo-480.webp 480w, assets/polo-800.webp 800w, assets/polo.webp 900w" sizes="(max-width:620px) calc((100vw - 68px) / 2), (max-width:980px) calc((100vw - 76px) / 2), 275px"></div><div class="body"><h3>Polo-Shirt</h3><p>Bio-Baumwoll-Polo für Teams, Events &amp; Gastronomie – Logo links auf der Brust. <a href="poloshirts-arbeitskleidung-besticken.html">Poloshirt mit Logo besticken lassen</a></p><span class="sku">Stanley/Stella · STPM224</span></div></article>
+        <article class="prod reveal"><div class="ph"><img width="900" height="900" src="assets/bag.webp" alt="Tote Bag" decoding="async" loading="lazy" srcset="assets/bag-480.webp 480w, assets/bag-800.webp 800w, assets/bag.webp 900w" sizes="(max-width:620px) calc((100vw - 68px) / 2), (max-width:980px) calc((100vw - 76px) / 2), 275px"></div><div class="body"><h3>Tote Bag</h3><p>Baumwolltasche für Promotion, Goodie-Bags &amp; Merchandise.</p><span class="sku">Stanley/Stella · STAU773</span></div></article>
+        <article class="prod reveal"><div class="ph"><img width="900" height="900" src="assets/hat.webp" alt="Bucket Hat" decoding="async" loading="lazy" srcset="assets/hat-480.webp 480w, assets/hat-800.webp 800w, assets/hat.webp 900w" sizes="(max-width:620px) calc((100vw - 68px) / 2), (max-width:980px) calc((100vw - 76px) / 2), 275px"></div><div class="body"><h3>Bucket Hat</h3><p>Sommerlicher Hut für Events, Festivals &amp; Sommer-Aktionen – bestickt mit Logo.</p><span class="sku">Stanley/Stella · STAU893</span></div></article>
       </div>
       <p class="inline-links reveal">Weitere Blanks und Marken auf Anfrage – sagen Sie uns einfach, welches Textil Sie veredeln möchten.</p>
       <p class="sec-cta reveal"><a class="btn" href="#kontakt">Angebot anfordern</a><span>Angebot meist innerhalb eines Werktags</span></p>
@@ -850,9 +861,10 @@ h1,h2,h3{font-weight:600}
       </div>
       <div class="k-grid">
         <form class="form reveal" id="kform" novalidate>
+          <p class="full req-note">Felder mit * sind Pflichtfelder.</p>
           <div class="field"><label for="kf0">Firma</label><input id="kf0" name="firma" type="text" placeholder="Ihr Unternehmen" maxlength="120" autocomplete="organization"></div>
           <div class="field"><label for="kf1">Name</label><input id="kf1" name="name" type="text" placeholder="Ansprechpartner:in" maxlength="120" autocomplete="name"></div>
-          <div class="field"><label for="kf2">E-Mail</label><input id="kf2" name="email" type="email" placeholder="name@firma.de" required maxlength="160" autocomplete="email"></div>
+          <div class="field"><label for="kf2">E-Mail *</label><input id="kf2" name="email" type="email" placeholder="name@firma.de" required maxlength="160" autocomplete="email"></div>
           <div class="field"><label for="kf3">Stückzahl</label><input id="kf3" name="stueckzahl" type="text" placeholder="z. B. 50 / Serie" maxlength="60"></div>
           <div class="field"><label for="kf4">Textil / Leistung</label>
             <select id="kf4" name="leistung"><option value="">Bitte wählen</option><option>Logo-Stickerei (Corporate Wear)</option><option>Teamwear / Vereinskleidung</option><option>Polo-Shirts</option><option>Business-Hemden</option><option>Caps / Bucket Hats</option><option>Taschen / Tote Bags</option><option>Babytextilien</option><option>Andere / weiß ich noch nicht</option></select>
@@ -861,7 +873,7 @@ h1,h2,h3{font-weight:600}
           <div class="field full"><label for="kf7">Wie haben Sie uns gefunden? (freiwillig)</label><select id="kf7" name="quelle"><option value="">Bitte wählen</option><option>Google-Suche</option><option>Google Maps</option><option>KI-Assistent (ChatGPT, Gemini …)</option><option>Empfehlung</option><option>Instagram / Facebook / LinkedIn</option><option>Katalog</option><option>Brief / Messe</option><option>Bestandskunde</option><option>Sonstiges</option></select></div>
           <div class="field full"><label for="kf5">Nachricht</label><textarea id="kf5" name="nachricht" placeholder="Worum geht es? Motiv, Anlass, Größen …" maxlength="3000"></textarea></div>
           <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Website</label><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-          <div class="full" style="font-size:.86rem;line-height:1.5;color:rgba(236,230,218,.85)"><label style="display:flex;gap:.6rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.86rem"><input type="checkbox" name="consent" value="yes" required style="margin-top:.2rem;width:auto;flex:none"><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.</span></label></div>
+          <div class="full" style="font-size:.86rem;line-height:1.5;color:rgba(236,230,218,.85)"><label style="display:flex;gap:.6rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.86rem"><input type="checkbox" name="consent" value="yes" required style="margin-top:.2rem;width:auto;flex:none"><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. *</span></label></div>
           <div class="full"><button class="btn btn--light" type="submit" style="width:100%">Angebot anfordern</button></div>
           <p class="k-note full" id="kstatus" role="status" aria-live="polite">Wir antworten in der Regel innerhalb eines Werktags. Ihre Angaben werden nur zur Bearbeitung Ihrer Anfrage verwendet.</p>
         </form>
@@ -928,7 +940,7 @@ h1,h2,h3{font-weight:600}
 <script>
 // Anfrageformular: sendet an Make (EU), danach Weiterleitung zur Danke-Seite
 (function(){var f=document.getElementById('kform');if(!f)return;
-var st=document.getElementById('kstatus'),b=f.querySelector('button[type=submit]'),label=b.textContent;
+var st=document.getElementById('kstatus'),b=f.querySelector('button[type=submit]'),label=b.textContent,note=st.textContent;
 f.addEventListener('submit',function(e){e.preventDefault();
 if(!f.checkValidity()){f.reportValidity();return;}
 var ref='';try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin){ref=r.pathname;}}catch(x){}
@@ -937,11 +949,13 @@ var d={lang:'de',page:'Formular: '+location.pathname+(ref?' | Vorherige Seite: '
 if(d.wunschtermin){d.nachricht='Wunschtermin: '+d.wunschtermin+(d.nachricht?'\n\n'+d.nachricht:'');}
 if(d.quelle){d.nachricht='Gefunden über: '+d.quelle+(d.nachricht?'\n\n'+d.nachricht:'');}
 var ts=new Date(),tsDe=ts.toLocaleString('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});d.gesendet_am=ts.toISOString();d.nachricht='Abgesendet am: '+tsDe+' Uhr'+(d.nachricht?'\n\n'+d.nachricht:'');
-b.disabled=true;b.textContent='Wird gesendet …';
+st.classList.remove('err');st.textContent=note;b.disabled=true;b.textContent='Wird gesendet …';
 fetch('https://hook.eu1.make.com/yv08v7dtccgn2uozoolko17p5ej1dsei',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
 .then(function(r){if(!r.ok)throw new Error(r.status);var done=false,go=function(){if(!done){done=true;location.href='danke.html';}};try{if(window.AhrefsAnalytics){AhrefsAnalytics.sendEvent('inquiry_submit',{props:{quelle:d.quelle||'keine Angabe',leistung:d.leistung||'keine Angabe',sprache:d.lang},callback:go});setTimeout(go,1200);return;}}catch(x){}go();})
-.catch(function(){try{window.AhrefsAnalytics&&AhrefsAnalytics.sendEvent('form_error',{props:{sprache:d.lang}});}catch(x){}b.disabled=false;b.textContent=label;st.textContent='Das Senden hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@brodira.de oder per WhatsApp.';var mb=['Firma: '+(d.firma||''),'Name: '+(d.name||''),'E-Mail: '+(d.email||''),'Stückzahl: '+(d.stueckzahl||''),'Leistung: '+(d.leistung||''),'',(d.nachricht||'').slice(0,1500)].join('\n');var a=document.createElement('a');a.href='mailto:info@brodira.de?subject='+encodeURIComponent('Anfrage über brodira.de')+'&body='+encodeURIComponent(mb);a.textContent='Anfrage jetzt per E-Mail senden';a.style.textDecoration='underline';st.appendChild(document.createTextNode(' '));st.appendChild(a);});});})();
+.catch(function(){try{window.AhrefsAnalytics&&AhrefsAnalytics.sendEvent('form_error',{props:{sprache:d.lang}});}catch(x){}b.disabled=false;b.textContent=label;st.classList.add('err');st.textContent='Das Senden hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@brodira.de oder per WhatsApp.';var mb=['Firma: '+(d.firma||''),'Name: '+(d.name||''),'E-Mail: '+(d.email||''),'Stückzahl: '+(d.stueckzahl||''),'Leistung: '+(d.leistung||''),'',(d.nachricht||'').slice(0,1500)].join('\n');var a=document.createElement('a');a.href='mailto:info@brodira.de?subject='+encodeURIComponent('Anfrage über brodira.de')+'&body='+encodeURIComponent(mb);a.textContent='Anfrage jetzt per E-Mail senden';a.style.textDecoration='underline';st.appendChild(document.createTextNode(' '));st.appendChild(a);});});})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fcaf83a61dab483585c1012b2ba9d2e5"}'></script><!-- End Cloudflare Web Analytics -->
+<div class="mbar" aria-label="Kontakt"><a href="#kontakt">Angebot anfordern</a><a href="https://wa.me/491772647431?text=Hallo%20BRODIRA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Stickerei%3A%20">WhatsApp</a></div>
+<script>(function(){var m=document.querySelector('.mbar'),k=document.getElementById('kontakt');if(m&&k&&window.IntersectionObserver)new IntersectionObserver(function(e){m.classList.toggle('off',e[0].isIntersecting);}).observe(k);})();</script>
 </body>
 </html>
