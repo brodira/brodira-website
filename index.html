@@ -867,7 +867,7 @@ h1,h2,h3{font-weight:600}
           <div class="field"><label for="kf2">E-Mail *</label><input id="kf2" name="email" type="email" placeholder="name@firma.de" required maxlength="160" autocomplete="email"></div>
           <div class="field"><label for="kf3">Stückzahl</label><input id="kf3" name="stueckzahl" type="text" placeholder="z. B. 50 / Serie" maxlength="60"></div>
           <div class="field"><label for="kf4">Textil / Leistung</label>
-            <select id="kf4" name="leistung"><option value="">Bitte wählen</option><option>Logo-Stickerei (Corporate Wear)</option><option>Teamwear / Vereinskleidung</option><option>Polo-Shirts</option><option>Business-Hemden</option><option>Caps / Bucket Hats</option><option>Taschen / Tote Bags</option><option>Babytextilien</option><option>Andere / weiß ich noch nicht</option></select>
+            <select id="kf4" name="leistung"><option value="">Bitte wählen</option><option data-seiten="logo-stickerei unternehmen">Logo-Stickerei (Corporate Wear)</option><option data-seiten="vereine-teamwear startups-teamwear">Teamwear / Vereinskleidung</option><option data-seiten="poloshirts-arbeitskleidung-besticken">Polo-Shirts</option><option>Business-Hemden</option><option data-seiten="t-shirts-besticken">T-Shirts</option><option data-seiten="pullover-hoodies-besticken">Hoodies / Sweatshirts</option><option data-seiten="jacken-besticken">Jacken</option><option data-seiten="caps-muetzen-besticken">Caps / Bucket Hats</option><option data-seiten="schuerzen-besticken">Schürzen</option><option data-seiten="handtuecher-besticken">Handtücher</option><option data-seiten="praxiskleidung-besticken">Praxiskleidung</option><option>Taschen / Tote Bags</option><option data-seiten="babyfachhandel babygeschenke-bestickt babybegruessung-gemeinde kliniken-hebammen">Babytextilien</option><option data-seiten="namensstickerei namen-besticken-serie">Namensstickerei</option><option>Andere / weiß ich noch nicht</option></select>
           </div>
           <div class="field"><label for="kf6">Wunschtermin</label><input id="kf6" name="wunschtermin" type="text" placeholder="z. B. bis 15.12." maxlength="60"></div>
           <div class="field full"><label for="kf7">Wie haben Sie uns gefunden? (freiwillig)</label><select id="kf7" name="quelle"><option value="">Bitte wählen</option><option>Google-Suche</option><option>Google Maps</option><option>KI-Assistent (ChatGPT, Gemini …)</option><option>Empfehlung</option><option>Instagram / Facebook / LinkedIn</option><option>Katalog</option><option>Brief / Messe</option><option>Bestandskunde</option><option>Sonstiges</option></select></div>
@@ -941,6 +941,10 @@ h1,h2,h3{font-weight:600}
 // Anfrageformular: sendet an Make (EU), danach Weiterleitung zur Danke-Seite
 (function(){var f=document.getElementById('kform');if(!f)return;
 var st=document.getElementById('kstatus'),b=f.querySelector('button[type=submit]'),label=b.textContent,note=st.textContent;
+// Textil vorauswählen, wenn der Besuch über "Angebot anfordern" von einer Leistungsseite kommt
+try{var sel=f.elements.leistung,vr=document.referrer?new URL(document.referrer):null;
+if(sel&&!sel.value&&location.hash==='#kontakt'&&vr&&vr.origin===location.origin){var slug=vr.pathname.split('/').pop().replace(/\.html$/,'');
+[].slice.call(sel.options).forEach(function(o){if(slug&&(' '+(o.getAttribute('data-seiten')||'')+' ').indexOf(' '+slug+' ')>-1){sel.value=o.value;}});}}catch(x){}
 f.addEventListener('submit',function(e){e.preventDefault();
 if(!f.checkValidity()){f.reportValidity();return;}
 var ref='';try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin){ref=r.pathname;}}catch(x){}
