@@ -954,6 +954,14 @@ var st=document.getElementById('kstatus'),b=f.querySelector('button[type=submit]
 try{var sel=f.elements.leistung,vr=document.referrer?new URL(document.referrer):null;
 if(sel&&!sel.value&&location.hash==='#kontakt'&&vr&&vr.origin===location.origin){var slug=vr.pathname.split('/').pop().replace(/\.html$/,'');
 [].slice.call(sel.options).forEach(function(o){if(slug&&(' '+(o.getAttribute('data-seiten')||'')+' ').indexOf(' '+slug+' ')>-1){sel.value=o.value;}});}}catch(x){}
+// Herkunft der Anfrage: nur im Speicher dieser Seite (keine Cookies, kein localStorage), geht erst beim Absenden mit
+var herkunft=(function(){var o={referrer_page:''},r=null,q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid'];
+try{r=document.referrer?new URL(document.referrer):null;}catch(x){}
+var intern=!!r&&r.origin===location.origin;
+if(r)o.referrer_page=intern?r.pathname:r.hostname.replace(/^www\./,'');
+// Kampagne steht in der eigenen Adresse oder in der der vorherigen BRODIRA-Seite
+if(intern&&!k.some(function(n){return q.get(n);}))q=new URLSearchParams(r.search);
+k.forEach(function(n){o[n]=(q.get(n)||'').trim().slice(0,200);});return o;})();
 // Fehlermeldung direkt am Feld
 function zeige(c,txt){var id='err-'+c.name,x=document.getElementById(id);if(!txt){if(x)x.remove();c.removeAttribute('aria-invalid');c.removeAttribute('aria-describedby');return;}
 if(!x){x=document.createElement('span');x.id=id;x.className='f-err';c.closest('.field,.full').appendChild(x);}x.textContent=txt;c.setAttribute('aria-invalid','true');c.setAttribute('aria-describedby',id);}
@@ -966,6 +974,8 @@ if(!pruefe()){return;}
 var ref='';try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin){ref=r.pathname;}}catch(x){}
 var d={lang:'de',page:'Formular: '+location.pathname+(ref?' | Vorherige Seite: '+ref:'')};
 [].slice.call(f.elements).forEach(function(c){if(c.name&&c.type!=='submit'){if(c.type==='checkbox'){d[c.name]=c.checked?'yes':'';}else{d[c.name]=c.value;}}});
+Object.keys(herkunft).forEach(function(n){d[n]=herkunft[n];});d.form_page=location.pathname+location.hash;
+var opt=f.elements.leistung.selectedOptions[0];d.data_seiten=opt&&opt.getAttribute('data-seiten')||'';
 if(d.wunschtermin){d.nachricht='Wunschtermin: '+d.wunschtermin+(d.nachricht?'\n\n'+d.nachricht:'');}
 if(d.quelle){d.nachricht='Gefunden über: '+d.quelle+(d.nachricht?'\n\n'+d.nachricht:'');}
 var ts=new Date(),tsDe=ts.toLocaleString('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});d.gesendet_am=ts.toISOString();d.nachricht='Abgesendet am: '+tsDe+' Uhr'+(d.nachricht?'\n\n'+d.nachricht:'');
