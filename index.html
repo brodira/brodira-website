@@ -560,6 +560,18 @@ h1,h2,h3{font-weight:600}
 .k-note.err{font-size:1rem;line-height:1.5;color:#7A2415;background:var(--paper-2);border-left:4px solid var(--rust);border-radius:8px;padding:14px 16px}
 .mbar{display:none}
 @media(max-width:760px){.mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid rgba(24,39,26,.18);box-shadow:0 -6px 18px rgba(24,39,26,.08);transition:transform .2s,visibility .2s}.js .mbar:not(.on){transform:translateY(110%);visibility:hidden}.mbar a{flex:1;text-align:center;padding:12px 8px;border-radius:999px;font-weight:600;font-size:15px}.mbar a:first-child{background:var(--green);color:var(--paper-2)}.mbar a:last-child{border:1px solid rgba(24,39,26,.3);color:var(--green)}}
+/* logo upload, 12.12.2026 */
+.f-lab{display:block;font-weight:500;font-size:.92rem;color:var(--paper-2);margin-bottom:.45rem}
+.field .drop-in{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden}
+.field .drop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0;padding:16px;border:1.5px dashed var(--gold-l);border-radius:10px;background:rgba(236,230,218,.06);cursor:pointer;transition:background .2s}
+.field .drop:hover,.field .drop.over{background:rgba(212,174,122,.16)}
+.field .drop-in:focus-visible+.drop{outline:2px solid var(--gold-l);outline-offset:3px}
+.drop b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--gold-l);border-radius:999px;font-weight:600;font-size:.95rem;color:var(--paper-2)}
+.drop-hint{flex:1 1 240px;font-family:"JetBrains Mono",monospace;font-size:.78rem;line-height:1.55;color:rgba(236,230,218,.82)}
+.drop-ok{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:6px 6px 6px 16px;border:1px solid rgba(236,230,218,.48);border-radius:10px;color:var(--paper-2);font-size:.95rem}
+.drop-ok[hidden],.f-err[hidden]{display:none}
+.drop-ok span{min-width:0;overflow-wrap:anywhere}
+.drop-ok button{flex:none;min-height:44px;padding:0 14px;border:0;background:none;font:inherit;font-weight:600;color:var(--gold-l);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* conversion round, 12.12.2026 */
 html{scroll-padding-top:74px}
 .k-quick{display:none}
@@ -614,7 +626,7 @@ html{scroll-padding-top:74px}
         <p class="lede">Personalisierte Stickerei für Ihr Geschäft: Wir besticken Polos, Hemden, Caps und Taschen mit Logo oder Namen. Sie geben ein Muster frei, danach sticken wir – ab 1 Stück, in der Regel in 3–5 Werktagen.</p>
         <div class="hero-cta">
           <a class="btn" href="#kontakt">Angebot anfordern</a>
-          <a class="btn btn--ghost" href="https://wa.me/491772647431?text=Hallo%20BRODIRA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Stickerei%3A%20" target="_blank" rel="noopener">Logo per WhatsApp schicken</a>
+          <a class="btn btn--ghost" href="https://wa.me/491772647431?text=Hallo%20BRODIRA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Stickerei%20und%20h%C3%A4tte%20gerne%20ein%20Angebot." target="_blank" rel="noopener">Logo per WhatsApp schicken</a>
         </div>
         <p class="hero-assure"><span class="dot"></span>Angebot meist innerhalb eines Werktags · Ihre Stickdatei bleibt gespeichert</p>
       </div>
@@ -868,7 +880,7 @@ html{scroll-padding-top:74px}
         <h2>Lassen Sie uns über Ihr Projekt sprechen.</h2>
         <p class="lede">Beschreiben Sie kurz Ihr Vorhaben – wir melden uns in der Regel innerhalb eines Werktags mit einem Angebot. Vor der Serie erhalten Sie ein Muster zur Freigabe.</p>
       </div>
-      <p class="k-quick"><span>Lieber direkt?</span> <a href="https://wa.me/491772647431?text=Hallo%20BRODIRA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Stickerei%3A%20" target="_blank" rel="noopener">WhatsApp schreiben</a> <a href="tel:+491772647431">+49 177 2647431</a></p>
+      <p class="k-quick"><span>Lieber direkt?</span> <a href="https://wa.me/491772647431?text=Hallo%20BRODIRA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Stickerei%20und%20h%C3%A4tte%20gerne%20ein%20Angebot." target="_blank" rel="noopener">WhatsApp schreiben</a> <a href="tel:+491772647431">+49 177 2647431</a></p>
       <div class="k-grid">
         <form class="form reveal" id="kform" novalidate>
           <p class="full req-note">Felder mit * sind Pflichtfelder.</p>
@@ -882,6 +894,8 @@ html{scroll-padding-top:74px}
           <div class="field"><label for="kf6">Wunschtermin</label><input id="kf6" name="wunschtermin" type="text" placeholder="z. B. bis 15.12." maxlength="60"></div>
           <div class="field full"><label for="kf7">Wie haben Sie uns gefunden? (freiwillig)</label><select id="kf7" name="quelle"><option value="">Bitte wählen</option><option>Google-Suche</option><option>Google Maps</option><option>KI-Assistent (ChatGPT, Gemini …)</option><option>Empfehlung</option><option>Instagram / Facebook / LinkedIn</option><option>Katalog</option><option>Brief / Messe</option><option>Bestandskunde</option><option>Sonstiges</option></select></div>
           <div class="field full"><label for="kf5">Nachricht</label><textarea id="kf5" name="nachricht" placeholder="Worum geht es? Motiv, Anlass, Größen …" maxlength="3000"></textarea></div>
+          <div class="field full"><span class="f-lab">Logo (freiwillig)</span><input class="drop-in" id="logo-file" type="file" accept=".svg,.pdf,.eps,.ai,.png,.jpg,.jpeg,.webp" aria-label="Logo (freiwillig)" aria-describedby="logo-hint logo-fehler"><label class="drop" for="logo-file"><b>Datei auswählen</b><span class="drop-hint" id="logo-hint">Optional: Logo direkt anhängen (SVG, PDF, PNG, JPG – max. 3,5 MB) oder später per Mail/WhatsApp senden</span></label>
+            <div class="drop-ok" id="logo-ok" role="status" hidden><span></span><button type="button" aria-label="Logo entfernen">Entfernen</button></div><span class="f-err" id="logo-fehler" role="alert" hidden></span></div>
           <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Website</label><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
           <div class="full" style="font-size:.86rem;line-height:1.5;color:rgba(236,230,218,.85)"><label style="display:flex;gap:.6rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.86rem"><input type="checkbox" name="consent" value="yes" required><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. *</span></label></div>
           <div class="full"><button class="btn btn--light" type="submit" style="width:100%">Angebot anfordern</button></div>
@@ -891,7 +905,7 @@ html{scroll-padding-top:74px}
           <h3>BRODIRA Stickerei-Manufaktur</h3>
           <div class="row"><span class="rl">E-Mail</span><a href="mailto:info@brodira.de">info@brodira.de</a></div>
           <div class="row"><span class="rl">Telefon</span><a href="tel:+491772647431">+49 177 2647431</a></div>
-          <div class="row"><span class="rl">WhatsApp</span><a href="https://wa.me/491772647431?text=Hallo%20BRODIRA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Stickerei%3A%20" target="_blank" rel="noopener">Per WhatsApp schreiben</a></div>
+          <div class="row"><span class="rl">WhatsApp</span><a href="https://wa.me/491772647431?text=Hallo%20BRODIRA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Stickerei%20und%20h%C3%A4tte%20gerne%20ein%20Angebot." target="_blank" rel="noopener">Per WhatsApp schreiben</a></div>
           <div class="row"><span class="rl">Adresse</span>Auer Str. 48 A, 76227 Karlsruhe</div>
           <div class="row"><span class="rl">Antwort</span>in der Regel innerhalb 1 Werktag</div>
         </aside>
@@ -969,6 +983,18 @@ function fehler(c){if(c.validity.valid)return '';return c.name==='consent'?'Bitt
 var pflicht=[f.elements.email,f.elements.consent];
 pflicht.forEach(function(c){c.addEventListener('change',function(){zeige(c,c.value||c.type==='checkbox'?fehler(c):'');});c.addEventListener('input',function(){if(c.validity.valid)zeige(c,'');});});
 function pruefe(){var erst=null;pflicht.forEach(function(c){var t=fehler(c);zeige(c,t);if(t&&!erst)erst=c;});if(erst)erst.focus();return !erst&&f.checkValidity();}
+// Logo-Upload: Make nimmt höchstens 5 MB je Anfrage an; als Base64 wächst die Datei um ein Drittel, daher 3,5 MB
+var LOGO_MAX=3.5*1024*1024,LOGO_MIME={svg:'image/svg+xml',pdf:'application/pdf',eps:'application/postscript',ai:'application/postscript',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp'};
+var li=document.getElementById('logo-file'),lz=f.querySelector('.drop'),lo=document.getElementById('logo-ok'),lt=document.getElementById('logo-fehler');
+function endung(n){return (n.split('.').pop()||'').toLowerCase();}
+function groesse(b){return b<1024*1024?Math.max(1,Math.round(b/1024))+'\u00a0KB':(b/1024/1024).toFixed(1).replace('.',',')+'\u00a0MB';}
+function logoFehler(t){lt.textContent=t;lt.hidden=!t;if(t)li.setAttribute('aria-invalid','true');else li.removeAttribute('aria-invalid');}
+function logoZeigen(){var x=li.files[0],t='';if(x){if(!LOGO_MIME[endung(x.name)])t='Dieses Dateiformat geht leider nicht. Möglich sind SVG, PDF, EPS, AI, PNG, JPG und WebP.';else if(x.size>LOGO_MAX)t='Die Datei ist zu groß ('+groesse(x.size)+'). Möglich sind höchstens 3,5 MB. Sie können das Logo auch später per E-Mail oder WhatsApp senden.';else if(!x.size)t='Die Datei ist leer. Bitte wählen Sie eine andere.';if(t){li.value='';x=null;}}
+logoFehler(t);lo.hidden=!x;lo.firstElementChild.textContent=x?x.name+' ('+groesse(x.size)+')':'';}
+li.addEventListener('change',logoZeigen);window.addEventListener('pageshow',logoZeigen);
+lo.querySelector('button').addEventListener('click',function(){li.value='';logoZeigen();li.focus();});
+['dragover','dragleave','drop'].forEach(function(n){f.addEventListener(n,function(e){if(!e.dataTransfer||[].indexOf.call(e.dataTransfer.types,'Files')<0)return;e.preventDefault();lz.classList.toggle('over',n==='dragover');if(n==='drop'&&e.dataTransfer.files.length){li.files=e.dataTransfer.files;logoZeigen();}});});
+function logoLesen(){return new Promise(function(ok,nein){var x=li.files[0];if(!x){ok(null);return;}var r=new FileReader();r.onload=function(){ok({logo_filename:x.name,logo_mime:LOGO_MIME[endung(x.name)],logo_base64:String(r.result).split(',')[1]||''});};r.onerror=function(){nein(new Error('logo'));};r.readAsDataURL(x);});}
 f.addEventListener('submit',function(e){e.preventDefault();
 if(!pruefe()){return;}
 var ref='';try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin){ref=r.pathname;}}catch(x){}
@@ -980,12 +1006,14 @@ if(d.wunschtermin){d.nachricht='Wunschtermin: '+d.wunschtermin+(d.nachricht?'\n\
 if(d.quelle){d.nachricht='Gefunden über: '+d.quelle+(d.nachricht?'\n\n'+d.nachricht:'');}
 var ts=new Date(),tsDe=ts.toLocaleString('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});d.gesendet_am=ts.toISOString();d.nachricht='Abgesendet am: '+tsDe+' Uhr'+(d.nachricht?'\n\n'+d.nachricht:'');
 st.classList.remove('err');st.textContent=note;b.disabled=true;b.textContent='Wird gesendet …';
-fetch('https://hook.eu1.make.com/yv08v7dtccgn2uozoolko17p5ej1dsei',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+logoFehler('');d.logo_filename='';d.logo_mime='';d.logo_base64='';
+logoLesen().then(function(l){if(l)Object.keys(l).forEach(function(n){d[n]=l[n];});return fetch('https://hook.eu1.make.com/yv08v7dtccgn2uozoolko17p5ej1dsei',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});})
 .then(function(r){if(!r.ok)throw new Error(r.status);var done=false,go=function(){if(!done){done=true;location.href='danke.html';}};try{if(window.AhrefsAnalytics){AhrefsAnalytics.sendEvent('inquiry_submit',{props:{quelle:d.quelle||'keine Angabe',leistung:d.leistung||'keine Angabe',sprache:d.lang},callback:go});setTimeout(go,1200);return;}}catch(x){}go();})
-.catch(function(){try{window.AhrefsAnalytics&&AhrefsAnalytics.sendEvent('form_error',{props:{sprache:d.lang}});}catch(x){}b.disabled=false;b.textContent=label;st.classList.add('err');st.textContent='Das Senden hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@brodira.de oder per WhatsApp.';var mb=['Firma: '+(d.firma||''),'Name: '+(d.name||''),'E-Mail: '+(d.email||''),'Stückzahl: '+(d.stueckzahl||''),'Leistung: '+(d.leistung||''),'',(d.nachricht||'').slice(0,1500)].join('\n');var a=document.createElement('a');a.href='mailto:info@brodira.de?subject='+encodeURIComponent('Anfrage über brodira.de')+'&body='+encodeURIComponent(mb);a.textContent='Anfrage jetzt per E-Mail senden';a.style.textDecoration='underline';st.appendChild(document.createTextNode(' '));st.appendChild(a);});});})();
+.catch(function(x){if(x&&x.message==='logo'){b.disabled=false;b.textContent=label;li.value='';logoZeigen();logoFehler('Die Logo-Datei ließ sich nicht lesen. Bitte wählen Sie sie neu aus oder senden Sie die Anfrage ohne Logo.');li.focus();return;}
+try{window.AhrefsAnalytics&&AhrefsAnalytics.sendEvent('form_error',{props:{sprache:d.lang}});}catch(x){}b.disabled=false;b.textContent=label;st.classList.add('err');st.textContent='Das Senden hat leider nicht geklappt. Bitte schreiben Sie uns direkt an info@brodira.de oder per WhatsApp.';var mb=['Firma: '+(d.firma||''),'Name: '+(d.name||''),'E-Mail: '+(d.email||''),'Stückzahl: '+(d.stueckzahl||''),'Leistung: '+(d.leistung||''),'',(d.nachricht||'').slice(0,1500)].concat(d.logo_filename?['','Logo: bitte an diese E-Mail anhängen ('+d.logo_filename+')']:[]).join('\n');var a=document.createElement('a');a.href='mailto:info@brodira.de?subject='+encodeURIComponent('Anfrage über brodira.de')+'&body='+encodeURIComponent(mb);a.textContent='Anfrage jetzt per E-Mail senden';a.style.textDecoration='underline';st.appendChild(document.createTextNode(' '));st.appendChild(a);});});})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fcaf83a61dab483585c1012b2ba9d2e5"}'></script><!-- End Cloudflare Web Analytics -->
-<div class="mbar" aria-label="Kontakt"><a href="#kontakt">Angebot anfordern</a><a href="https://wa.me/491772647431?text=Hallo%20BRODIRA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Stickerei%3A%20">WhatsApp</a></div>
+<div class="mbar" aria-label="Kontakt"><a href="#kontakt">Angebot anfordern</a><a href="https://wa.me/491772647431?text=Hallo%20BRODIRA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Stickerei%20und%20h%C3%A4tte%20gerne%20ein%20Angebot.">WhatsApp</a></div>
 <script>(function(){var m=document.querySelector('.mbar'),h=document.querySelector('.hero-cta'),k=document.getElementById('kontakt');if(!m||!h||!k)return;if(!window.IntersectionObserver){m.classList.add('on');return;}var oben=true,form=false;function set(){m.classList.toggle('on',!oben&&!form);}new IntersectionObserver(function(e){e=e[e.length-1];oben=e.isIntersecting||e.boundingClientRect.top>0;set();}).observe(h);new IntersectionObserver(function(e){e=e[e.length-1];form=e.isIntersecting||e.boundingClientRect.bottom<0;set();}).observe(k);})();</script>
 </body>
 </html>

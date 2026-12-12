@@ -102,10 +102,10 @@ ol.steps{list-style:none;padding:0;margin:14px 0;counter-reset:st}ol.steps li{co
 /* design check fixes, 12.12.2026 */
 @media(max-width:620px){h1,h2{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:15 6 6;overflow-wrap:break-word}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tgrid a{min-width:0}.tgrid b,.tgrid span{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}}.cta-band p a{color:var(--gold-l)}.cta-band p a:hover{color:#fff}
 /* photo strip on service pages, 12.12.2026 */
-.proof{padding-top:14px}
-.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
-.proof figure{margin:0;background:#fff;border:1px solid #ece2d3;border-radius:14px;overflow:hidden}
-.proof img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.proof figcaption{padding:13px 16px 15px;border-top:1px dashed rgba(122,90,44,.5);color:var(--muted);font-size:15px;line-height:1.45}
-.proof figcaption b{display:block;margin-bottom:3px;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7A5A2C}
-@media(max-width:620px){.proof-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.proof figure:first-child{grid-column:1/-1}.proof figcaption{padding:11px 12px 13px;font-size:14px}}
+.visual-proof{padding-top:14px}
+.visual-proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.visual-proof figure{margin:0;background:#fff;border:1px solid #ece2d3;border-radius:14px;overflow:hidden}
+.visual-proof img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.visual-proof figcaption{padding:13px 16px 15px;border-top:1px dashed rgba(122,90,44,.5);color:var(--muted);font-size:15px;line-height:1.45}
+.visual-proof figcaption b{display:block;margin-bottom:3px;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7A5A2C}
+@media(max-width:620px){.visual-proof-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.visual-proof figure:first-child{grid-column:1/-1}.visual-proof figcaption{padding:11px 12px 13px;font-size:14px}}
