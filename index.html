@@ -30,7 +30,7 @@
 
 <link rel="icon" type="image/png" href="assets/icon-1024.png">
 <link rel="apple-touch-icon" href="assets/icon-1024.png">
-<link rel="preload" as="image" href="assets/polo.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/polo.webp" imagesrcset="assets/polo-480.webp 480w, assets/polo-800.webp 800w, assets/polo.webp 900w" imagesizes="(max-width:620px) 225px, 320px" fetchpriority="high">
 
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-latin-wght-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" crossorigin>
@@ -276,7 +276,7 @@
   .nav-links a:hover{color:var(--ink)}
   .nav-cta{display:flex;align-items:center;gap:1rem}
   .lang{font-family:"JetBrains Mono",monospace;font-size:.78rem;border:1px solid var(--hair);border-radius:8px;padding:.4em .7em;color:var(--muted)}
-  .burger{display:none;background:none;border:0;font-size:1.5rem;color:var(--ink)}
+  .burger{display:none;background:none;border:0;font-size:1.5rem;line-height:1;color:var(--ink);cursor:pointer;min-width:44px;min-height:44px;margin-right:-10px}
 
   /* ---------- stitched seam divider ---------- */
   .seam{display:block;width:100%;height:14px;overflow:visible}
@@ -426,12 +426,16 @@
   .form .full{grid-column:1/-1}
   .field label{display:block;font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);margin-bottom:.5rem}
   .field input,.field select,.field textarea{
-    width:100%;background:rgba(236,230,218,.06);border:1px solid var(--hair-dk);border-radius:10px;
+    width:100%;background:rgba(236,230,218,.06);border:1px solid rgba(236,230,218,.48);border-radius:10px;
     padding:.85em 1em;color:var(--paper-2);font-family:inherit;font-size:1rem;
   }
   .field textarea{min-height:120px;resize:vertical}
   .field input::placeholder,.field textarea::placeholder{color:rgba(236,230,218,.62)}
-  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--amber)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold-l);outline-offset:2px;border-color:var(--gold-l)}
+  .field [aria-invalid=true]{border:2px solid var(--amber)}
+  .f-err{display:block;margin-top:.5rem;padding:.4em .7em;border-radius:6px;background:var(--paper-2);color:#7A2415;font-size:.92rem;font-weight:500;line-height:1.4}
+  .form input[type=checkbox]{width:22px;height:22px;margin:0;flex:none;accent-color:var(--gold-l)}
+  .kontakt :focus-visible,.fertigung :focus-visible,.facts-band :focus-visible,footer :focus-visible{outline-color:var(--gold-l)}
   .form .btn{justify-content:center}
   .k-note{font-size:.82rem;color:rgba(236,230,218,.6);margin-top:1rem}
   .k-card{background:rgba(236,230,218,.05);border:1px solid var(--hair-dk);border-radius:var(--r);padding:30px}
@@ -448,8 +452,8 @@
   .foot a:hover{color:var(--paper-2)}
 
   /* reveal */
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
+  .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal.in{opacity:1;transform:none}
 
   /* responsive */
   @media(max-width:980px){
@@ -468,7 +472,7 @@
     *{animation:none!important;transition:none!important}
     .stitch-word path{stroke-dashoffset:0}
     .seam .draw{stroke-dashoffset:0}
-    .reveal{opacity:1;transform:none}
+    .js .reveal{opacity:1;transform:none}
   }
   /* hero reassurance line */
   .hero-assure{display:flex;align-items:center;gap:.55em;margin-top:1.1rem;font-size:.92rem;color:var(--muted)}
@@ -496,7 +500,7 @@
   @media(max-width:980px){.scene{min-height:440px}.deck{width:min(380px,82vw);height:420px}}
   @media(max-width:620px){.deck{width:300px;height:360px}}
   @media(prefers-reduced-motion:reduce){.deck,.scene .contour{transform:none!important;transition:none}}
-@media(max-width:980px){.nav-links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--hair);padding:6px 28px 16px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:40}.nav-links.open{opacity:1;transform:none;pointer-events:auto}.nav-links a{padding:13px 0;border-bottom:1px solid var(--hair);font-size:1.05rem;color:var(--ink)}}
+@media(max-width:980px){.nav-links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--hair);padding:6px 28px 16px;opacity:0;transform:translateY(-8px);visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;z-index:40}.nav-links.open{opacity:1;transform:none;visibility:visible}.nav-links a{padding:13px 0;border-bottom:1px solid var(--hair);font-size:1.05rem;color:var(--ink)}}
   .fmore{display:inline}.fmore summary{display:inline;cursor:pointer;list-style:none;color:rgba(236,230,218,.6)}.fmore summary::-webkit-details-marker{display:none}.fmore summary::after{content:' +'}.fmore[open] summary::after{content:' −'}.fmore[open]{display:block;margin-top:6px}.fmore summary:hover{color:var(--paper-2)}
 
   /* mobile header and hero fix */
@@ -555,7 +559,12 @@ h1,h2,h3{font-weight:600}
 .req-note{font-size:.92rem;color:rgba(236,230,218,.82)}
 .k-note.err{font-size:1rem;line-height:1.5;color:#7A2415;background:var(--paper-2);border-left:4px solid var(--rust);border-radius:8px;padding:14px 16px}
 .mbar{display:none}
-@media(max-width:760px){.mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid rgba(24,39,26,.18);box-shadow:0 -6px 18px rgba(24,39,26,.08);transition:transform .2s,visibility .2s}.mbar.off{transform:translateY(110%);visibility:hidden}.mbar a{flex:1;text-align:center;padding:12px 8px;border-radius:999px;font-weight:600;font-size:15px}.mbar a:first-child{background:var(--green);color:var(--paper-2)}.mbar a:last-child{border:1px solid rgba(24,39,26,.3);color:var(--green)}body{padding-bottom:78px}}
+@media(max-width:760px){.mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid rgba(24,39,26,.18);box-shadow:0 -6px 18px rgba(24,39,26,.08);transition:transform .2s,visibility .2s}.js .mbar:not(.on){transform:translateY(110%);visibility:hidden}.mbar a{flex:1;text-align:center;padding:12px 8px;border-radius:999px;font-weight:600;font-size:15px}.mbar a:first-child{background:var(--green);color:var(--paper-2)}.mbar a:last-child{border:1px solid rgba(24,39,26,.3);color:var(--green)}}
+/* conversion round, 12.12.2026 */
+html{scroll-padding-top:74px}
+.k-quick{display:none}
+@media(max-width:980px){.k-quick{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:14px;color:rgba(236,230,218,.82)}.k-quick a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-l);font-weight:600;text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:620px){html{scroll-padding-top:62px}.nav{padding:0 clamp(14px,calc(28px - (375px - 100vw)*.3),28px)}.brand{font-size:clamp(.92rem,4.7vw,1.1rem)}.k-quick span{display:none}.feat{padding:16px 13px}.feat b{font-size:.98rem}section{padding:44px 0}.hero{padding:22px 0 24px}.hero .lede{margin-top:1.1rem}.hero-cta{margin-top:1.4rem;gap:.7rem}.sec-head h2{margin:.5rem 0 .7rem}.cards,.products,.audience,.steps,.about-grid{margin-top:26px}.cards{gap:14px}.card{min-height:0;padding:22px 20px}.card .chip{margin-top:14px}.aud{padding:20px}.aud .more{margin-top:.3rem}.steps{gap:16px}.step{padding-top:18px}.stats{grid-template-columns:1fr 1fr;margin-top:32px;padding-top:26px}.about-grid{gap:16px}.about-card,.k-card{padding:22px 20px}.kontakt{padding-top:34px}.kontakt .lede{margin-top:0}.k-grid{margin-top:14px;gap:28px}}
 </style>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="zTOD3hdr9jRIUiJ6pWYbkA" async></script><script data-track="kontakt">document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.AhrefsAnalytics)return;var h=a.getAttribute('href'),n=/^https:\/\/wa\.me\//.test(h)?'whatsapp_click':h.indexOf('tel:')===0?'phone_click':h.indexOf('mailto:')===0?'email_click':'';if(!n)return;var s=a.closest('header,nav')?'kopf':a.closest('footer')?'fuss':a.closest('form,#kontakt,.kontakt')?'kontakt':'inhalt';try{AhrefsAnalytics.sendEvent(n,{props:{bereich:s}});}catch(x){}},true);</script>
 </head>
@@ -577,7 +586,7 @@ h1,h2,h3{font-weight:600}
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top"><span class="mark">B</span>BRODIRA</a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="hauptmenue" aria-label="Hauptmenü">
       <a href="#leistungen">Leistungen</a>
       <a href="#fuer-wen">Für wen</a>
       <a href="#fertigung">Fertigung</a>
@@ -587,7 +596,7 @@ h1,h2,h3{font-weight:600}
     <div class="nav-cta">
       <a class="lang" href="en/">EN</a>
       <a class="btn" href="#kontakt">Angebot anfordern</a>
-      <button class="burger" aria-label="Menü">☰</button>
+      <button class="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="hauptmenue">☰</button>
     </div>
   </div>
 </header>
@@ -618,9 +627,9 @@ h1,h2,h3{font-weight:600}
           <ellipse cx="250" cy="250" rx="245" ry="260"/>
         </svg>
         <div class="deck" id="deck">
-          <div class="lyr lyr-back"  data-base="translateZ(-30px) rotate(-4deg)" data-depth="0.6"><img width="900" height="900" src="assets/bag.webp" alt="Bestickte Tote Bag" loading="eager" decoding="async"></div>
-          <div class="lyr lyr-main"  data-base="translateZ(40px)"               data-depth="1.4"><img width="900" height="900" src="assets/polo.webp" alt="Besticktes Polo-Shirt mit Logo" loading="eager" decoding="async" fetchpriority="high"></div>
-          <div class="lyr lyr-front" data-base="translateZ(95px) rotate(3deg)"   data-depth="2.2"><img width="900" height="900" src="assets/hemd.webp" alt="Besticktes Business-Hemd mit Logo" loading="eager" decoding="async"></div>
+          <div class="lyr lyr-back"  data-base="translateZ(-30px) rotate(-4deg)" data-depth="0.6"><img width="900" height="900" src="assets/bag.webp" srcset="assets/bag-480.webp 480w, assets/bag-800.webp 800w, assets/bag.webp 900w" sizes="(max-width:620px) 225px, 320px" alt="Bestickte Tote Bag" loading="eager" decoding="async"></div>
+          <div class="lyr lyr-main"  data-base="translateZ(40px)"               data-depth="1.4"><img width="900" height="900" src="assets/polo.webp" srcset="assets/polo-480.webp 480w, assets/polo-800.webp 800w, assets/polo.webp 900w" sizes="(max-width:620px) 225px, 320px" alt="Besticktes Polo-Shirt mit Logo" loading="eager" decoding="async" fetchpriority="high"></div>
+          <div class="lyr lyr-front" data-base="translateZ(95px) rotate(3deg)"   data-depth="2.2"><img width="900" height="900" src="assets/hemd.webp" srcset="assets/hemd-480.webp 480w, assets/hemd-800.webp 800w, assets/hemd.webp 900w" sizes="(max-width:620px) 225px, 320px" alt="Besticktes Business-Hemd mit Logo" loading="eager" decoding="async"></div>
         </div>
       </div>
     </div>
@@ -859,6 +868,7 @@ h1,h2,h3{font-weight:600}
         <h2>Lassen Sie uns über Ihr Projekt sprechen.</h2>
         <p class="lede">Beschreiben Sie kurz Ihr Vorhaben – wir melden uns in der Regel innerhalb eines Werktags mit einem Angebot. Vor der Serie erhalten Sie ein Muster zur Freigabe.</p>
       </div>
+      <p class="k-quick"><span>Lieber direkt?</span> <a href="https://wa.me/491772647431?text=Hallo%20BRODIRA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Stickerei%3A%20" target="_blank" rel="noopener">WhatsApp schreiben</a> <a href="tel:+491772647431">+49 177 2647431</a></p>
       <div class="k-grid">
         <form class="form reveal" id="kform" novalidate>
           <p class="full req-note">Felder mit * sind Pflichtfelder.</p>
@@ -873,7 +883,7 @@ h1,h2,h3{font-weight:600}
           <div class="field full"><label for="kf7">Wie haben Sie uns gefunden? (freiwillig)</label><select id="kf7" name="quelle"><option value="">Bitte wählen</option><option>Google-Suche</option><option>Google Maps</option><option>KI-Assistent (ChatGPT, Gemini …)</option><option>Empfehlung</option><option>Instagram / Facebook / LinkedIn</option><option>Katalog</option><option>Brief / Messe</option><option>Bestandskunde</option><option>Sonstiges</option></select></div>
           <div class="field full"><label for="kf5">Nachricht</label><textarea id="kf5" name="nachricht" placeholder="Worum geht es? Motiv, Anlass, Größen …" maxlength="3000"></textarea></div>
           <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Website</label><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-          <div class="full" style="font-size:.86rem;line-height:1.5;color:rgba(236,230,218,.85)"><label style="display:flex;gap:.6rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.86rem"><input type="checkbox" name="consent" value="yes" required style="margin-top:.2rem;width:auto;flex:none"><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. *</span></label></div>
+          <div class="full" style="font-size:.86rem;line-height:1.5;color:rgba(236,230,218,.85)"><label style="display:flex;gap:.6rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:.86rem"><input type="checkbox" name="consent" value="yes" required><span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. *</span></label></div>
           <div class="full"><button class="btn btn--light" type="submit" style="width:100%">Angebot anfordern</button></div>
           <p class="k-note full" id="kstatus" role="status" aria-live="polite">Wir antworten in der Regel innerhalb eines Werktags. Ihre Angaben werden nur zur Bearbeitung Ihrer Anfrage verwendet.</p>
         </form>
@@ -905,7 +915,7 @@ h1,h2,h3{font-weight:600}
   // reveal on scroll + seam draw
   const io=new IntersectionObserver((es)=>{
     es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-  },{threshold:.16});
+  },{rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.reveal,.seam').forEach(el=>io.observe(el));
 
   // FAQ accordion
@@ -926,8 +936,7 @@ h1,h2,h3{font-weight:600}
   function apply(el,extra){el.style.transform=el.dataset.base+' '+extra;}
   layers.forEach(function(el){apply(el,'');});
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  deck.style.opacity='0';deck.style.transform='rotateX(18deg) rotateY(-14deg) scale(.94)';
-  setTimeout(function(){deck.style.transition='opacity 1.4s ease, transform 1.6s cubic-bezier(.16,1,.3,1)';deck.style.opacity='1';deck.style.transform='rotateX(6deg) rotateY(-10deg)';},200);
+  deck.style.transform='rotateX(6deg) rotateY(-10deg)';
   if(reduce){deck.style.transform='none';return;}
   window.addEventListener('mousemove',function(e){
     var x=(e.clientX/window.innerWidth-.5), y=(e.clientY/window.innerHeight-.5);
@@ -936,7 +945,7 @@ h1,h2,h3{font-weight:600}
   },{passive:true});
 })();
 </script>
-<script>(function(){var b=document.querySelector('.burger'),n=document.querySelector('.nav-links');if(b&&n){b.setAttribute('aria-expanded','false');b.addEventListener('click',function(){b.setAttribute('aria-expanded',n.classList.toggle('open'));});n.addEventListener('click',function(e){if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false');}});}})();</script>
+<script>(function(){var b=document.querySelector('.burger'),n=document.querySelector('.nav-links');if(!b||!n)return;function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);}b.addEventListener('click',function(){set(!n.classList.contains('open'));});n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});document.addEventListener('click',function(e){if(!n.contains(e.target)&&!b.contains(e.target))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus();}});})();</script>
 <script>
 // Anfrageformular: sendet an Make (EU), danach Weiterleitung zur Danke-Seite
 (function(){var f=document.getElementById('kform');if(!f)return;
@@ -945,8 +954,15 @@ var st=document.getElementById('kstatus'),b=f.querySelector('button[type=submit]
 try{var sel=f.elements.leistung,vr=document.referrer?new URL(document.referrer):null;
 if(sel&&!sel.value&&location.hash==='#kontakt'&&vr&&vr.origin===location.origin){var slug=vr.pathname.split('/').pop().replace(/\.html$/,'');
 [].slice.call(sel.options).forEach(function(o){if(slug&&(' '+(o.getAttribute('data-seiten')||'')+' ').indexOf(' '+slug+' ')>-1){sel.value=o.value;}});}}catch(x){}
+// Fehlermeldung direkt am Feld
+function zeige(c,txt){var id='err-'+c.name,x=document.getElementById(id);if(!txt){if(x)x.remove();c.removeAttribute('aria-invalid');c.removeAttribute('aria-describedby');return;}
+if(!x){x=document.createElement('span');x.id=id;x.className='f-err';c.closest('.field,.full').appendChild(x);}x.textContent=txt;c.setAttribute('aria-invalid','true');c.setAttribute('aria-describedby',id);}
+function fehler(c){if(c.validity.valid)return '';return c.name==='consent'?'Bitte bestätigen Sie die Datenschutzerklärung.':c.validity.valueMissing?'Bitte geben Sie Ihre E-Mail-Adresse ein.':'Bitte prüfen Sie die E-Mail-Adresse, z. B. name@firma.de.';}
+var pflicht=[f.elements.email,f.elements.consent];
+pflicht.forEach(function(c){c.addEventListener('change',function(){zeige(c,c.value||c.type==='checkbox'?fehler(c):'');});c.addEventListener('input',function(){if(c.validity.valid)zeige(c,'');});});
+function pruefe(){var erst=null;pflicht.forEach(function(c){var t=fehler(c);zeige(c,t);if(t&&!erst)erst=c;});if(erst)erst.focus();return !erst&&f.checkValidity();}
 f.addEventListener('submit',function(e){e.preventDefault();
-if(!f.checkValidity()){f.reportValidity();return;}
+if(!pruefe()){return;}
 var ref='';try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin){ref=r.pathname;}}catch(x){}
 var d={lang:'de',page:'Formular: '+location.pathname+(ref?' | Vorherige Seite: '+ref:'')};
 [].slice.call(f.elements).forEach(function(c){if(c.name&&c.type!=='submit'){if(c.type==='checkbox'){d[c.name]=c.checked?'yes':'';}else{d[c.name]=c.value;}}});
@@ -960,6 +976,6 @@ fetch('https://hook.eu1.make.com/yv08v7dtccgn2uozoolko17p5ej1dsei',{method:'POST
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fcaf83a61dab483585c1012b2ba9d2e5"}'></script><!-- End Cloudflare Web Analytics -->
 <div class="mbar" aria-label="Kontakt"><a href="#kontakt">Angebot anfordern</a><a href="https://wa.me/491772647431?text=Hallo%20BRODIRA%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Stickerei%3A%20">WhatsApp</a></div>
-<script>(function(){var m=document.querySelector('.mbar'),k=document.getElementById('kontakt');if(m&&k&&window.IntersectionObserver)new IntersectionObserver(function(e){m.classList.toggle('off',e[0].isIntersecting);}).observe(k);})();</script>
+<script>(function(){var m=document.querySelector('.mbar'),h=document.querySelector('.hero-cta'),k=document.getElementById('kontakt');if(!m||!h||!k)return;if(!window.IntersectionObserver){m.classList.add('on');return;}var oben=true,form=false;function set(){m.classList.toggle('on',!oben&&!form);}new IntersectionObserver(function(e){e=e[e.length-1];oben=e.isIntersecting||e.boundingClientRect.top>0;set();}).observe(h);new IntersectionObserver(function(e){e=e[e.length-1];form=e.isIntersecting||e.boundingClientRect.bottom<0;set();}).observe(k);})();</script>
 </body>
 </html>
