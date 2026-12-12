@@ -725,7 +725,7 @@ h1,h2,h3{font-weight:600}
           <div class="field"><label for="kf2">E-Mail *</label><input id="kf2" name="email" type="email" placeholder="name@company.com" required maxlength="160" autocomplete="email"></div>
           <div class="field"><label for="kf3">Quantity</label><input id="kf3" name="stueckzahl" type="text" placeholder="e.g. 50 / series" maxlength="60"></div>
           <div class="field"><label for="kf4">Textile / service</label>
-            <select id="kf4" name="leistung"><option value="">Please choose</option><option>Logo embroidery (corporate wear)</option><option>Teamwear / club clothing</option><option>Polo shirts</option><option>Business shirts</option><option>Caps / Bucket Hats</option><option>Bags / tote bags</option><option>Baby textiles</option><option>Other / not sure yet</option></select>
+            <select id="kf4" name="leistung"><option value="">Please choose</option><option data-seiten="logo-stickerei unternehmen">Logo embroidery (corporate wear)</option><option data-seiten="clubs-teamwear startups-teamwear">Teamwear / club clothing</option><option data-seiten="polo-shirts-workwear-embroidery">Polo shirts</option><option>Business shirts</option><option>T-shirts</option><option data-seiten="hoodies-sweatshirts-embroidery">Hoodies / sweatshirts</option><option>Jackets</option><option>Caps / Bucket Hats</option><option data-seiten="aprons-embroidery">Aprons</option><option>Towels</option><option>Practice clothing</option><option>Bags / tote bags</option><option data-seiten="babyfachhandel kliniken-hebammen">Baby textiles</option><option data-seiten="namensstickerei name-series-embroidery">Name embroidery</option><option>Other / not sure yet</option></select>
           </div>
           <div class="field"><label for="kf6">Target date</label><input id="kf6" name="wunschtermin" type="text" placeholder="e.g. by 15 Dec" maxlength="60"></div>
           <div class="field full"><label for="kf7">How did you find us? (optional)</label><select id="kf7" name="quelle"><option value="">Please choose</option><option>Google search</option><option>Google Maps</option><option>AI assistant (ChatGPT, Gemini …)</option><option>Recommendation</option><option>Instagram / Facebook / LinkedIn</option><option>Catalogue</option><option>Letter / trade fair</option><option>Existing customer</option><option>Other</option></select></div>
@@ -799,6 +799,10 @@ h1,h2,h3{font-weight:600}
 // Anfrageformular: sendet an Make (EU), danach Weiterleitung zur Danke-Seite
 (function(){var f=document.getElementById('kform');if(!f)return;
 var st=document.getElementById('kstatus'),b=f.querySelector('button[type=submit]'),label=b.textContent,note=st.textContent;
+// Textil vorauswählen, wenn der Besuch über "Angebot anfordern" von einer Leistungsseite kommt
+try{var sel=f.elements.leistung,vr=document.referrer?new URL(document.referrer):null;
+if(sel&&!sel.value&&location.hash==='#kontakt'&&vr&&vr.origin===location.origin){var slug=vr.pathname.split('/').pop().replace(/\.html$/,'');
+[].slice.call(sel.options).forEach(function(o){if(slug&&(' '+(o.getAttribute('data-seiten')||'')+' ').indexOf(' '+slug+' ')>-1){sel.value=o.value;}});}}catch(x){}
 f.addEventListener('submit',function(e){e.preventDefault();
 if(!f.checkValidity()){f.reportValidity();return;}
 var ref='';try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin){ref=r.pathname;}}catch(x){}
